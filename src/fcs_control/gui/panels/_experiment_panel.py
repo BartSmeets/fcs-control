@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
 
 from fcs_control.experiments import EXPERIMENT_REGISTRY, Experiment, Parameter
 
-from .utils._parameter_widgets import build_widget, get_value
+from .utils.parameter_widgets import build_widget, get_value
 
 
 class ExperimentPanel(QGroupBox):
