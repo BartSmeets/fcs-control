@@ -8,6 +8,8 @@ from PySide6.QtWidgets import QPlainTextEdit
 
 from fcs_control.utils.logging import QTextEditHandler
 
+from .utils._log_highlighter import LogHighlighter
+
 
 class LogPanel(QPlainTextEdit):
     """
@@ -19,6 +21,7 @@ class LogPanel(QPlainTextEdit):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setReadOnly(True)
+        self.highlighter = LogHighlighter(self.document())
 
         # Logging setup
         self.log_handler = QTextEditHandler()

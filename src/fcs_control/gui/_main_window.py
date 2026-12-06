@@ -6,6 +6,7 @@ Builds the Main Window
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QMainWindow,
+    QMessageBox,
     QWidget,
 )
 
@@ -59,3 +60,26 @@ class MainWindow(QMainWindow):
             "delays": self.delay_panel.get_settings(),
             "experiment": self.experiment_panel.get_settings(),
         }
+
+    def closeEvent(self, event):
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setWindowTitle("Close FCS Control")
+        box.setText("Close the application?")
+        box.setInformativeText(
+            "Remember to fill in the logbook after closing."
+            "\n"
+            "\nOr else..."
+            )
+
+        close_btn = box.addButton("Close", QMessageBox.ButtonRole.AcceptRole)
+        cancel_btn = box.addButton(QMessageBox.StandardButton.Cancel)
+        box.setDefaultButton(cancel_btn)
+        box.setEscapeButton(cancel_btn)
+
+        box.exec()
+
+        if box.clickedButton() is close_btn:
+            event.accept()
+        else:
+            event.ignore()

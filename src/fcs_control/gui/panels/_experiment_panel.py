@@ -43,8 +43,8 @@ class ExperimentPanel(QGroupBox):
         # Add a new experiment by adding it to the registry, see ..experiments
         self.experiment_combo = QComboBox(self)
         self.experiment_combo.addItems(list(EXPERIMENT_REGISTRY.keys()))
-        self.experiment_combo.currentTextChanged.connect(self._on_experiment_change)
         self.experiment_combo.setCurrentIndex(list(EXPERIMENT_REGISTRY.keys()).index("Record RTOF"))    # Set default experiment
+        self.experiment_combo.currentTextChanged.connect(self._on_experiment_change)
 
         # Experiment Widgets
         SelectedExperiment = EXPERIMENT_REGISTRY[self.experiment_combo.currentText()]
