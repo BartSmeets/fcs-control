@@ -40,6 +40,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterable, Iterator
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
@@ -334,13 +335,16 @@ class Experiment(ABC):
         if not self._prepare_output():
             return
 
-        with self._file_logging(self._log_path):
-            with ExitStack() as stack:
-                if not self._reserve_devices(stack):
-                    return
-                if not self._run_scan():
-                    return
-            self._ask_final_comment()
+        try:
+            with self._file_logging(self._log_path):
+                with ExitStack() as stack:
+                    if not self._reserve_devices(stack):
+                        return
+                    if not self._run_scan():
+                        return
+                self._ask_final_comment()
+        finally:
+            self._append_to_monthly_logbook()
 
     @property
     def _log_path(self) -> Path:
@@ -427,6 +431,23 @@ class Experiment(ABC):
         finally:
             _PACKAGE_LOGGER.removeHandler(handler)
             handler.close()
+
+    def _append_to_monthly_logbook(self):
+        if not self._log_path.is_file():
+            return
+        
+        now = datetime.now()
+        logbook = self.data_folder.parent / f"logbook_{now:%Y-%m}.txt"
+        bar = "#" * 70
+
+        try:
+            with open(logbook, "a", encoding="utf-8") as file:
+                file.write(f"\n\n{bar}\n")
+                file.write(f"# {now:%Y-%m-%d %H:%M}  {self.name}  ({self.filename})\n")
+                file.write(f"{bar}\n")
+                file.write(self._log_path.read_text(encoding="utf-8"))
+        except OSError as e:
+            _logger.warning("Could not update monthly logbook: %s", e)
 
 
 # ===================

@@ -22,7 +22,7 @@ def _make_pixmap(icon: QIcon) -> QPixmap:
     painter = QPainter(pixmap)
     painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
     painter.drawPixmap(
-        (_WIDTH - _ICON_SIZE) // 2, 20, icon.pixmap(_ICON_SIZE, _ICON_SIZE)
+        (_WIDTH - _ICON_SIZE) // 2, 30, icon.pixmap(_ICON_SIZE, _ICON_SIZE)
     )
     painter.end()
     return pixmap
